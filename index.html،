@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نوفا كوزمتيك | Nova Cosmetic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --dark: #0e0e10;
+      --card: #ffffff;
+      --gold: #d4a359;
+      --rose-gold: #c98a76;
+      --text: #1f1f23;
+      --muted: #6b6862;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(212,163,89,0.35);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 54px; height: 54px; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--gold);
+    }
+    .brand h1 { font-size: 1.1rem; color: var(--gold); }
+    .cart-btn {
+      background: linear-gradient(135deg, var(--gold), var(--rose-gold));
+      color: #111; border: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .hero {
+      background: radial-gradient(circle at top, #241d17, var(--dark));
+      color: #fff; text-align: center; padding: 56px 20px;
+    }
+    .hero h2 { font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
+    .hero p { color: #e5dfd5; max-width: 600px; margin: 0 auto 22px; }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 24px 16px 8px;
+    }
+    .filter-btn {
+      background: #fff; border: 1px solid #ddd; padding: 8px 16px;
+      border-radius: 999px; cursor: pointer; font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--dark); color: var(--gold); border-color: var(--gold);
+    }
+    .grid {
+      max-width: 1100px; margin: 0 auto; padding: 16px 20px 60px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #efe9df;
+    }
+    .tag { font-size: 0.8rem; color: var(--rose-gold); font-weight: 700; }
+    .card h3 { font-size: 1.15rem; margin: 6px 0; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-weight: 700; color: var(--dark); }
+    .add-btn {
+      background: var(--dark); color: var(--gold); border: none;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 700;
+    }
+    .drawer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; justify-content: flex-end; z-index: 100;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(420px, 100%); background: #fff; height: 100%;
+      padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    input, select {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc;
+      font-family: inherit; margin-top: 6px;
+    }
+    .submit-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--rose-gold));
+      color: #111; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 10px;
+    }
+    footer {
+      background: var(--dark); color: #ccc; text-align: center;
+      padding: 28px 16px; border-top: 1px solid rgba(212,163,89,0.35);
+    }
+    footer img {
+      width: 68px; height: 68px; object-fit: cover;
+      border-radius: 14px; border: 1px solid var(--gold); margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="FB_IMG_1798626107999.jpg" alt="شعار نوفا كوزمتيك" />
+      <h1>نوفا كوزمتيك</h1>
+    </div>
+    <button class="cart-btn" onclick="toggleCart(true)">السلة (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h2>جمالك يبدأ من هنا</h2>
+    <p>منتجات مختارة للعناية بالبشرة والشعر والمكياج مع توصيل إلى 58 ولاية والدفع عند الاستلام.</p>
+  </section>
+
+  <div class="filters" id="filters"></div>
+  <main class="grid" id="products"></main>
+
+  <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>سلة الطلبات</h3>
+        <button onclick="toggleCart(false)" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div style="font-weight:700;">المجموع: <span id="cart-total">0</span> د.ج</div>
+      <form onsubmit="submitOrder(event)">
+        <label>الاسم الكامل <input required id="cust-name" placeholder="مثال: سارة بن علي" /></label>
+        <label>رقم الهاتف <input required id="cust-phone" placeholder="05 / 06 / 07..." /></label>
+        <label>الولاية <select id="cust-wilaya"></select></label>
+        <label>العنوان / البلدية <input required id="cust-address" placeholder="الحي أو البلدية" /></label>
+        <button class="submit-btn" type="submit">تأكيد الطلب (الدفع عند الاستلام)</button>
+      </form>
+      <div id="order-msg" style="color:green;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="FB_IMG_1798626107999.jpg" alt="نوفا كوزمتيك" />
+    <p>نوفا كوزمتيك — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "سيروم فيتامين C المشرق", cat: "العناية بالبشرة", price: 2400, desc: "يرطب البشرة ويمنحها نضارة يومية." },
+      { id: 2, name: "زيت الأرغان للشعر", cat: "العناية بالشعر", price: 2100, desc: "يغذي الأطراف ويقلل التقصف." },
+      { id: 3, name: "أحمر شفاه مخملي", cat: "المكياج", price: 1500, desc: "ثبات طويل وملمس ناعم." },
+      { id: 4, name: "عطر نوفا الشرقي", cat: "العطور", price: 3800, desc: "نفحات دافئة تدوم طويلاً." }
+    ];
+    const categories = ["الكل", "العناية بالبشرة", "العناية بالشعر", "المكياج", "العطور"];
+    const wilayas = [
+      "01 أدرار","02 الشلف","03 الأغواط","04 أم البواقي","05 باتنة","06 بجاية","07 بسكرة","08 بشار","09 البليدة","10 البويرة",
+      "11 تمنراست","12 تبسة","13 تلمسان","14 تيارت","15 تيزي وزو","16 الجزائر","17 الجلفة","18 جيجل","19 سطيف","20 سعيدة",
+      "21 سكيكدة","22 سيدي بلعباس","23 عنابة","24 قالمة","25 قسنطينة","26 المدية","27 مستغانم","28 المسيلة","29 معسكر","30 ورقلة",
+      "31 وهران","32 البيض","33 إليزي","34 برج بوعريريج","35 بومرداس","36 الطارف","37 تندوف","38 تيسمسيلت","39 الوادي","40 خنشلة",
+      "41 سوق أهراس","42 تيبازة","43 ميلة","44 عين الدفلى","45 النعامة","46 عين تموشنت","47 غرداية","48 غليزان","49 تيميمون","50 برج باجي مختار",
+      "51 أولاد جلال","52 بني عباس","53 إن صالح","54 إن قزام","55 تقرت","56 جانت","57 المغير","58 المنيعة"
+    ];
+
+    let activeCat = "الكل";
+    let cart = [];
+
+    const wilayaSelect = document.getElementById("cust-wilaya");
+    wilayas.forEach(w => {
+      const opt = document.createElement("option");
+      opt.textContent = w;
+      wilayaSelect.appendChild(opt);
+    });
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCat = cat; renderFilters(); renderProducts(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const el = document.getElementById("products");
+      const list = activeCat === "الكل" ? products : products.filter(p => p.cat === activeCat);
+      el.innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="tag">${p.cat}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price">${p.price.toLocaleString()} د.ج</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty += 1;
+      else {
+        const p = products.find(x => x.id === id);
+        cart.push({ ...p, qty: 1 });
+      }
+      renderCart();
+      toggleCart(true);
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cart-items");
+      const countEl = document.getElementById("cart-count");
+      const totalEl = document.getElementById("cart-total");
+      countEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      totalEl.textContent = cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString();
+      itemsEl.innerHTML = cart.length
+        ? cart.map(i => `<div class="item"><span>${i.name} × ${i.qty}</span><strong>${(i.price*i.qty).toLocaleString()} د.ج</strong></div>`).join("")
+        : "<p>السلة فارغة.</p>";
+    }
+
+    function toggleCart(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!cart.length) return;
+      document.getElementById("order-msg").textContent =
+        "تم تسجيل طلبك مبدئياً، سنتواصل معك لتأكيد التوصيل إلى " + wilayaSelect.value + ".";
+      cart = [];
+      renderCart();
+    }
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
